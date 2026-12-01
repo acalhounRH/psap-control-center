@@ -27,7 +27,8 @@ def main(title: str, report: Path) -> int:
 
     print("| Passed | Failed | Errors | Skipped | Total |")
     print("| ---: | ---: | ---: | ---: | ---: |")
-    print(f"| {counts['passed']} | {counts['failure']} | {counts['error']} | {counts['skipped']} | {counts.total()} |")
+    total = sum(counts.values())
+    print(f"| {counts['passed']} | {counts['failure']} | {counts['error']} | {counts['skipped']} | {total} |")
     if failures:
         print("\n**Failing tests**\n")
         for name in failures[:50]:
